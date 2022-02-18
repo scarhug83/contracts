@@ -5,7 +5,6 @@ on:
     push:
         branches:
             - main
-            - dev
 
 jobs:
     test:
@@ -19,8 +18,5 @@ jobs:
                   node-version: 16.x
 
             - run: yarn --frozen-lockfile
+            - run: yarn compile
             - run: yarn test:prod
-
-            - uses: coverallsapp/github-action@master
-              with:
-                  github-token: ${{ secrets.GITHUB_TOKEN }}
